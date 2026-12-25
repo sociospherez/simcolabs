@@ -66,6 +66,8 @@ Keep raw extracts outside `public/` and outside the deployment output. This feat
 
 ## Interface behaviour
 
+The introduction lists the seven covered areas. A public-facing legend uses shared icon-and-text labels for GIAS records, school-reported information, missing information, pending reviews and points to confirm. Those same labels appear in results, profiles and comparison cells. Native expandable information panels hold source/date guidance and filter explanations, with keyboard operation and visible focus. Missing information is never labelled as a lack of support.
+
 - Search by name, URN, postcode, original type, district or recorded SEN category.
 - Combine original establishment type, recorded SEN category, age, district and 5/10/20-mile filters.
 - Show all records, recorded SEND indicators, missing SEN categories, or records needing core enrichment.
