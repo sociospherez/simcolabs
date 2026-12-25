@@ -1,5 +1,7 @@
 # SEND Guard Provision Explorer
 
+School-website enrichment is now available alongside the unchanged GIAS snapshot. See [the independent-school review](SCHOOL_WEBSITE_REVIEW.md) for the 17 sourced school profiles, one pending review, provenance policy, source links and remaining questions. Website evidence is labelled separately throughout discovery, detail and comparison.
+
 ## Current directory
 
 The original 14 fictional demonstration settings have been replaced by 413 real GIAS establishment records from the user-supplied government extract. This is a directory foundation to enrich, not a live SEND-service assessment.
@@ -76,7 +78,7 @@ Keep raw extracts outside `public/` and outside the deployment output. This feat
 
 ## Enrichment model
 
-The source directory is the first layer. Use URN as the join key for a separate, reviewed enrichment layer so a GIAS refresh does not overwrite researched information. Future enrichment should record each claim's value, source URL, checked date and review status. Priority fields include school-confirmed specialist provision, therapies/staff, admission/consultation arrangements, inspection links and accessibility/transport information. Current vacancies require a separate reliable source and freshness policy.
+The source directory is the first layer. `src/data/send-school-enrichment.json` is the separate, URN-keyed website-research layer, so a GIAS refresh does not overwrite researched information. Each website claim has a value, source reference, checked date and school-reported evidence type. School and operator descriptions are not direct school confirmation or independent verification. Remaining priorities include more provision/therapy/admissions detail, inspection links and accessibility/transport information. Current vacancies require a separate reliable source and freshness policy. Pending/unread sources are excluded from searchable facts.
 
 Neither a special establishment classification nor SEN tags demonstrate suitability for an individual. Inspection findings and rankings are not inferred from establishment type, capacity or missing data. No child details, accounts, postcode geocoding or travel routing are implemented.
 
