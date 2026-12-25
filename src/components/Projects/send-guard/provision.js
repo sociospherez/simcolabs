@@ -1,5 +1,6 @@
 import directory from '../../../data/gias-south-hampshire.json' with { type: 'json' };
 import enrichment from '../../../data/send-school-enrichment.json' with { type: 'json' };
+import { matchesDirectorySearch } from './directorySearch.js';
 
 export const metadata = directory.metadata;
 export const enrichmentMetadata = { checkedOn: enrichment.checkedOn, batch: enrichment.batch };
@@ -44,7 +45,7 @@ export function distanceMiles(a, b) {
 }
 export function discover(records, filters, origin) {
   return records.map(s => ({ ...s, distance: hasLocation(s) ? distanceMiles(origin, s) : null })).filter(s =>
-    (!filters.query || `${s.name} ${s.id} ${s.postcode || ''} ${s.locality} ${s.type} ${needValues(s, filters.needSource).join(' ')}`.toLowerCase().includes(filters.query.toLowerCase().trim())) &&
+    matchesDirectorySearch(s, filters.query, filters.searchChoice, filters.needSource) &&
     (!filters.type || s.type === filters.type) && (!filters.need || needValues(s, filters.needSource).includes(filters.need)) &&
     (!filters.needSource || filters.needSource === 'all' || needValues(s, filters.needSource).length > 0) &&
     (!filters.locality || s.locality === filters.locality) &&

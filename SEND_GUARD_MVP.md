@@ -68,6 +68,10 @@ Keep raw extracts outside `public/` and outside the deployment output. This feat
 
 The introduction lists the seven covered areas. A public-facing legend uses shared icon-and-text labels for GIAS records, school-reported information, missing information, pending reviews and points to confirm. Those same labels appear in results, profiles and comparison cells. Native expandable information panels hold source/date guidance and filter explanations, with keyboard operation and visible focus. Missing information is never labelled as a lack of support.
 
+Search now offers local suggestions for school names/URNs, recorded school postcodes and the seven covered areas. Suggestions are built entirely from the committed regional directory; there is no external address/postcode API, new service account or network request while typing. This is a setting-discovery search, not a residential address geocoder. Distance is still measured from the separate named search centre.
+
+The accessible combobox supports arrow keys, Enter, Escape, click selection and a clear action. School choices use exact URN identity; duplicate postcodes share one suggestion and retain all matching settings. Postcode spacing/case is normalised. Area choices set the district; changing that district clears the old area choice. Other filters remain in place, with a specific “Clear other filters” recovery when they hide a known local match. A term such as London or an absent postcode gets a local-coverage explanation and a “Browse covered areas” action, rather than implying no provision exists or that a postcode is invalid. An unrecognised query is not sent to a national directory.
+
 - Search by name, URN, postcode, original type, district or recorded SEN category.
 - Combine original establishment type, recorded SEN category, age, district and 5/10/20-mile filters.
 - Show all records, recorded SEND indicators, missing SEN categories, or records needing core enrichment.

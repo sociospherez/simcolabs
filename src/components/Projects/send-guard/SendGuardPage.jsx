@@ -3,10 +3,13 @@ import { Link } from 'react-router-dom';
 import ProvisionMap from './ProvisionMap';
 import WebsiteEvidence, { checkedDate } from './WebsiteEvidence';
 import EvidenceLabel, { EvidenceIcon } from './EvidenceLabel';
+import DirectorySearch from './SearchBox.jsx';
+import { buildSearchIndex } from './directorySearch.js';
 import { ageText, discover, distanceText, hasLocation, localities, metadata, needs, recorded, schools, types } from './provision';
 import './explorer.css';
 
-const initialFilters = { query: '', type: '', need: '', needSource: 'all', age: '', locality: '', radius: '', evidence: '' };
+const initialFilters = { query: '', searchChoice: null, type: '', need: '', needSource: 'all', age: '', locality: '', radius: '', evidence: '' };
+const searchIndex = buildSearchIndex(schools, localities);
 const PAGE_SIZE = 20;
 const listText = values => values.length ? values.join(' · ') : <EvidenceLabel kind="missing" />;
 const SourceValue = ({ value }) => value === null || value === undefined || value === '' ? <EvidenceLabel kind="missing" /> : value;
@@ -21,6 +24,7 @@ export default function SendGuardPage() {
   const [page, setPage] = useState(1);
   const origin = localities.find(l => l.name === originName);
   const results = discover(schools, filters, origin);
+  const directoryCount = filters.query.trim() ? discover(schools, { ...initialFilters, query: filters.query, searchChoice: filters.searchChoice }, origin).length : schools.length;
   const detail = results.find(s => s.id === selected);
   const compared = discover(schools.filter(s => comparison.includes(s.id)), initialFilters, origin);
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
@@ -29,7 +33,20 @@ export default function SendGuardPage() {
   const mapped = results.filter(hasLocation).length;
   const missingSen = results.filter(s => !s.needs.length).length;
   const withWebsite = results.filter(s => s.schoolClaims.length).length;
-  const update = (key, value) => { setFilters(f => ({ ...f, [key]: value })); setSelected(null); setPage(1); };
+  const update = (key, value) => {
+    setFilters(f => ({ ...f, [key]: value,
+      ...(key === 'query' ? { searchChoice: null } : {}),
+      ...(key === 'locality' && f.searchChoice?.kind === 'area' && value !== f.searchChoice.value ? { query: '', searchChoice: null } : {}),
+    })); setSelected(null); setPage(1);
+  };
+  const chooseSearch = option => {
+    setFilters(f => ({ ...f, query: option.label, searchChoice: { kind: option.kind, value: option.value }, ...(option.kind === 'area' ? { locality: option.value } : {}) }));
+    setSelected(null); setPage(1);
+  };
+  const clearOtherFilters = () => {
+    setFilters({ ...initialFilters, query: filters.query, searchChoice: filters.searchChoice, locality: filters.searchChoice?.kind === 'area' ? filters.searchChoice.value : '' });
+    setSelected(null); setPage(1);
+  };
   const reset = () => { setFilters(initialFilters); setSelected(null); setPage(1); setOriginName('Southampton'); };
   const toggle = id => setComparison(c => c.includes(id) ? c.filter(x => x !== id) : c.length < 3 ? [...c, id] : c);
   const select = id => {
@@ -78,7 +95,7 @@ export default function SendGuardPage() {
     <section className="sg-panel" aria-label="Discovery filters">
       <div className="sg-row"><h2>Find possibilities nearby</h2><button onClick={reset}>Reset filters</button></div>
       <div className="sg-filters">
-        <label>Search<input aria-label="Search" type="search" placeholder="Name, postcode, URN or support area" value={filters.query} onChange={e => update('query', e.target.value)} /></label>
+        <DirectorySearch value={filters.query} index={searchIndex} onChange={value => update('query', value)} onChoose={chooseSearch} directoryCount={directoryCount} resultCount={results.length} onClearOtherFilters={clearOtherFilters} />
         <label>Search centre<select aria-label="Search centre" value={originName} onChange={e => { setOriginName(e.target.value); setPage(1); }}>{localities.map(l => <option key={l.name}>{l.name}</option>)}</select></label>
         <label>Distance<select aria-label="Distance" value={filters.radius} onChange={e => update('radius', e.target.value)}><option value="">Whole study area</option>{[5, 10, 20].map(n => <option key={n} value={n}>Within {n} miles</option>)}</select></label>
         {selectFilter('Institution type', 'type', types)}
