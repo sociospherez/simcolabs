@@ -7,7 +7,7 @@ export default function Header() {
   const isNight = useThemeMode();
 
   return (
-    <header className="site-header fixed z-50 w-full py-4 px-8">
+    <header className="site-header fixed top-0 z-50 w-full py-4 px-8">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <NavLink to="/" className="flex items-center gap-3 no-underline">
           <div className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-400/35 bg-blue-500/10 shadow-glow">
