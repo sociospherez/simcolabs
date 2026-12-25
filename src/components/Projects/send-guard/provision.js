@@ -1,7 +1,27 @@
 import directory from '../../../data/gias-south-hampshire.json' with { type: 'json' };
+import enrichment from '../../../data/send-school-enrichment.json' with { type: 'json' };
+import { matchesDirectorySearch } from './directorySearch.js';
 
 export const metadata = directory.metadata;
-export const schools = directory.records;
+export const enrichmentMetadata = { checkedOn: enrichment.checkedOn, batch: enrichment.batch };
+export function enrichRecords(records, reviews) {
+  const byUrn = new Map(reviews.map(review => [review.urn, review]));
+  return records.map(record => {
+    const review = byUrn.get(record.urn);
+    const sources = review?.sources || [];
+    // Pending/unread sources cannot add searchable facts, even if a claim is accidentally supplied.
+    const claims = review?.reviewStatus === 'website-reviewed'
+      ? review.claims.filter(claim => sources.some(source => source.id === claim.sourceId && source.access === 'page-content-read')) : [];
+    const schoolNeeds = [...new Set(claims.filter(c => c.kind === 'needs').flatMap(c => c.needTags))];
+    const remainingEnrichment = record.enrichmentNeeded.filter(gap =>
+      !(gap === 'SEN categories' && schoolNeeds.length) &&
+      !(gap === 'School website' && claims.length && review.websiteUrl));
+    return { ...record, schoolReview: review || null, schoolClaims: claims, schoolNeeds, remainingEnrichment };
+  });
+}
+export const schools = enrichRecords(directory.records, enrichment.records);
+export const needValues = (record, source = 'all') => source === 'gias' ? record.needs
+  : source === 'website' ? (record.schoolNeeds || []) : [...new Set([...record.needs, ...(record.schoolNeeds || [])])];
 export const localities = [
   { name: 'Southampton', lat: 50.9097, lng: -1.4044 },
   { name: 'Eastleigh', lat: 50.9672, lng: -1.354 },
@@ -12,7 +32,7 @@ export const localities = [
   { name: 'New Forest', lat: 50.874, lng: -1.576 },
 ];
 export const types = [...new Set(schools.map(s => s.type))].sort();
-export const needs = [...new Set(schools.flatMap(s => s.needs))].sort();
+export const needs = [...new Set(schools.flatMap(s => needValues(s)))].sort();
 export const hasLocation = s => Number.isFinite(s.lat) && Number.isFinite(s.lng);
 export const ageText = s => s.minAge === null || s.maxAge === null ? 'Age range not recorded' : `Ages ${s.minAge}–${s.maxAge}`;
 export const distanceText = s => s.distance === null ? 'Distance unavailable' : `${s.distance.toFixed(1)} miles`;
@@ -25,14 +45,18 @@ export function distanceMiles(a, b) {
 }
 export function discover(records, filters, origin) {
   return records.map(s => ({ ...s, distance: hasLocation(s) ? distanceMiles(origin, s) : null })).filter(s =>
-    (!filters.query || `${s.name} ${s.id} ${s.postcode || ''} ${s.locality} ${s.type} ${s.needs.join(' ')}`.toLowerCase().includes(filters.query.toLowerCase().trim())) &&
-    (!filters.type || s.type === filters.type) && (!filters.need || s.needs.includes(filters.need)) &&
+    matchesDirectorySearch(s, filters.query, filters.searchChoice, filters.needSource) &&
+    (!filters.type || s.type === filters.type) && (!filters.need || needValues(s, filters.needSource).includes(filters.need)) &&
+    (!filters.needSource || filters.needSource === 'all' || needValues(s, filters.needSource).length > 0) &&
     (!filters.locality || s.locality === filters.locality) &&
     (filters.age === '' || filters.age === undefined || (s.minAge !== null && s.maxAge !== null && +filters.age >= s.minAge && +filters.age <= s.maxAge)) &&
     (!filters.radius || (s.distance !== null && s.distance <= +filters.radius)) &&
-    (!filters.evidence || (filters.evidence === 'send' && s.sendRecorded) ||
+    (!filters.evidence || (filters.evidence === 'send' && (s.sendRecorded || s.schoolNeeds?.length)) ||
       (filters.evidence === 'missing-sen' && s.needs.length === 0) ||
-      (filters.evidence === 'enrichment' && s.enrichmentNeeded.length > 0))
+      (filters.evidence === 'missing-any' && needValues(s).length === 0) ||
+      (filters.evidence === 'website' && s.schoolClaims?.length > 0) ||
+      (filters.evidence === 'pending' && s.schoolReview?.reviewStatus === 'pending-source-access') ||
+      (filters.evidence === 'enrichment' && (s.remainingEnrichment || s.enrichmentNeeded).length > 0))
   ).sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity) || a.name.localeCompare(b.name));
 }
 // Screen-space grouping keeps dense school locations selectable without dropping records.

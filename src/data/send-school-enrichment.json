@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "batch": "Independent specialist schools — first website review",
+  "checkedOn": "2026-12-25",
+  "policy": "School/operator-reported information; not independent verification, a suitability assessment or confirmation of available places. GIAS fields remain unchanged.",
+  "records": [
+    {
+      "urn": "116564",
+      "name": "Southlands School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.cambiangroup.com/specialist-education/our-schools/autism-schools/southlands-school/",
+      "identityNote": "School name and Vicar’s Hill, Boldre, SO41 5QB match the GIAS record.",
+      "sources": [
+        {
+          "id": "profile",
+          "title": "Southlands — student profile",
+          "url": "https://www.cambiangroup.com/specialist-education/our-schools/autism-schools/southlands-school/",
+          "locator": "Student Profile",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        },
+        {
+          "id": "learning",
+          "title": "Southlands — learning and development",
+          "url": "https://www.cambiangroup.com/specialist-education/our-schools/autism-schools/southlands-school/learning-development/",
+          "locator": "Southlands School Curriculum",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "116564-1",
+          "kind": "needs",
+          "text": "The school describes support for autism and associated ADHD, specific and moderate learning difficulties, language/social communication, SEMH and sensory processing needs.",
+          "needTags": [
+            "ASD - Autistic Spectrum Disorder",
+            "ADHD (school-reported)",
+            "SpLD - Specific Learning Difficulty",
+            "MLD - Moderate Learning Difficulty",
+            "SLCN - Speech, language and Communication",
+            "SEMH - Social, Emotional and Mental Health",
+            "Sensory processing needs (school-reported)"
+          ],
+          "sourceId": "profile",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "116564-2",
+          "kind": "provision",
+          "text": "The school describes speech and language therapy, psychology, occupational therapy and physiotherapy within a multidisciplinary approach; direct sessions depend on assessed needs.",
+          "needTags": [],
+          "sourceId": "learning",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": [
+        "The website student profile says ages 7–16; the GIAS snapshot says 7–18. Confirm the current admission age range."
+      ]
+    },
+    {
+      "urn": "116565",
+      "name": "Hill House School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.cambiangroup.com/specialist-education/our-schools/autism-schools/hill-house-school/",
+      "identityNote": "School name and Rope Hill, Boldre, SO41 8NE match GIAS.",
+      "sources": [
+        {
+          "id": "profile",
+          "title": "Hill House — student profile and team",
+          "url": "https://www.cambiangroup.com/specialist-education/our-schools/autism-schools/hill-house-school/",
+          "locator": "Student Profile; Our dedicated team",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "116565-1",
+          "kind": "needs",
+          "text": "The school describes autism with severe learning difficulties and associated complex needs.",
+          "needTags": [
+            "ASD - Autistic Spectrum Disorder",
+            "SLD - Severe Learning Difficulty"
+          ],
+          "sourceId": "profile",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "116565-2",
+          "kind": "provision",
+          "text": "Its published team includes occupational therapy, speech and language therapy, psychology, psychiatry and behaviour support. Individual access needs confirmation.",
+          "needTags": [],
+          "sourceId": "profile",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": []
+    },
+    {
+      "urn": "116586",
+      "name": "Coxlease School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.aspris.com/coxlease-school/",
+      "identityNote": "Aspris names Coxlease near Lyndhurst at Clay Hill, SO43 7DE, matching GIAS.",
+      "sources": [
+        {
+          "id": "about",
+          "title": "Coxlease — who we support",
+          "url": "https://www.aspris.com/coxlease-school/about-us/",
+          "locator": "Who we support; Our location",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "116586-1",
+          "kind": "needs",
+          "text": "Coxlease describes support for SEMH needs, including ADHD and autism.",
+          "needTags": [
+            "SEMH - Social, Emotional and Mental Health",
+            "ADHD (school-reported)",
+            "ASD - Autistic Spectrum Disorder"
+          ],
+          "sourceId": "about",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "116586-2",
+          "kind": "provision",
+          "text": "The school describes an individual approach combining education, care, therapy and healthcare, with outreach in Totton and post-16 provision in New Milton.",
+          "needTags": [],
+          "sourceId": "about",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": [
+        "The school page describes ages 8–19, while the GIAS snapshot records 5–19. Confirm the relevant campus and age range."
+      ]
+    },
+    {
+      "urn": "131556",
+      "name": "The Serendipity School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.serendipity-education.com/the-serendipity-school/",
+      "identityNote": "The school page identifies the Southampton girls’ school; the GIAS website domain matches.",
+      "sources": [
+        {
+          "id": "school",
+          "title": "Serendipity — school provision",
+          "url": "https://www.serendipity-education.com/the-serendipity-school/",
+          "locator": "The Serendipity Education School",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "131556-1",
+          "kind": "needs",
+          "text": "The school describes support for SEMH, autism, ADHD, speech/language/communication needs, anxiety, attachment difficulties and learning difficulties.",
+          "needTags": [
+            "SEMH - Social, Emotional and Mental Health",
+            "ASD - Autistic Spectrum Disorder",
+            "ADHD (school-reported)",
+            "SLCN - Speech, language and Communication"
+          ],
+          "sourceId": "school",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "131556-2",
+          "kind": "provision",
+          "text": "It describes trauma-informed teaching, emotional-literacy work, personalised programmes and a team of therapists and psychologists.",
+          "needTags": [],
+          "sourceId": "school",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": []
+    },
+    {
+      "urn": "135105",
+      "name": "Jubilee School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.acornjubileeschool.co.uk/",
+      "identityNote": "School name and 84–86 Jubilee Road, Waterlooville, PO7 7RE match GIAS.",
+      "sources": [
+        {
+          "id": "offer",
+          "title": "Jubilee — what we do",
+          "url": "https://www.acornjubileeschool.co.uk/about-us/what-we-do/",
+          "locator": "What we do",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "135105-1",
+          "kind": "needs",
+          "text": "Jubilee describes support for social, emotional and mental health difficulties with associated complex needs and, for some pupils, learning difficulties.",
+          "needTags": [
+            "SEMH - Social, Emotional and Mental Health"
+          ],
+          "sourceId": "offer",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "135105-2",
+          "kind": "provision",
+          "text": "The school describes therapeutic intervention, behaviour support and a high staff-to-student ratio.",
+          "needTags": [],
+          "sourceId": "offer",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": []
+    },
+    {
+      "urn": "135240",
+      "name": "Fair Ways School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.fairways.co/fair-ways-school/",
+      "identityNote": "The operator identifies Fair Ways School sites in Swanwick and Fareham; Swanwick matches the GIAS site.",
+      "sources": [
+        {
+          "id": "school",
+          "title": "Fair Ways School — sites and approach",
+          "url": "https://www.fairways.co/fair-ways-school/",
+          "locator": "About Us; Fort Wallington; Swanwick",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        },
+        {
+          "id": "overview",
+          "title": "Fair Ways — named school offers",
+          "url": "https://www.fairways.co/ourservices/education/",
+          "locator": "Fair Ways School",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "135240-1",
+          "kind": "needs",
+          "text": "The operator identifies Fair Ways School as specialising in SEMH needs and supporting transitions to education or future work.",
+          "needTags": [
+            "SEMH - Social, Emotional and Mental Health"
+          ],
+          "sourceId": "overview",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "135240-2",
+          "kind": "provision",
+          "text": "The school describes personalised learning and transition support; pupils have an EHCP or are undergoing statutory assessment.",
+          "needTags": [],
+          "sourceId": "school",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "135240-3",
+          "kind": "provision",
+          "text": "Autism provision is described specifically at Fort Wallington. It is not treated as confirmed autism provision at the mapped Swanwick site.",
+          "needTags": [],
+          "sourceId": "school",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": [
+        "The source covers multiple school sites. The SEMH/autism description is explicitly tied to Fort Wallington; do not assume identical provision at Swanwick."
+      ]
+    },
+    {
+      "urn": "137279",
+      "name": "New Forest School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://newforestschool.co.uk/",
+      "identityNote": "School website domain matches GIAS; the page names New Forest School.",
+      "sources": [
+        {
+          "id": "admissions",
+          "title": "New Forest School — admissions",
+          "url": "https://newforestschool.co.uk/about/admissions/",
+          "locator": "Referrals; Admissions Criteria",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "137279-1",
+          "kind": "needs",
+          "text": "The school describes support for complex SEN, SEMH, autism, learning disabilities, trauma and difficulties engaging with school.",
+          "needTags": [
+            "SEMH - Social, Emotional and Mental Health",
+            "ASD - Autistic Spectrum Disorder"
+          ],
+          "sourceId": "admissions",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "137279-2",
+          "kind": "admissions",
+          "text": "The school says referrals normally go through the responsible local authority; informal enquiries and pre-admission visits are welcomed.",
+          "needTags": [],
+          "sourceId": "admissions",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": [
+        "The admissions page mentions ages 7–16 but also lists post-16 year groups. GIAS records 7–18. Confirm the current phase and age offer."
+      ]
+    },
+    {
+      "urn": "140046",
+      "name": "Clay Hill School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.aspris.com/clay-hill-school/",
+      "identityNote": "Aspris names Clay Hill School near Lyndhurst at SO43 7DE, matching GIAS.",
+      "sources": [
+        {
+          "id": "about",
+          "title": "Clay Hill — who we support",
+          "url": "https://www.aspris.com/clay-hill-school/about-us/",
+          "locator": "Who we support",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "140046-1",
+          "kind": "needs",
+          "text": "Clay Hill describes specialist education for autistic young people with associated complex needs.",
+          "needTags": [
+            "ASD - Autistic Spectrum Disorder"
+          ],
+          "sourceId": "about",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "140046-2",
+          "kind": "provision",
+          "text": "The school describes a structured setting that attends to sensory needs and develops social, educational and practical skills.",
+          "needTags": [],
+          "sourceId": "about",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": [
+        "The school page describes ages 5–16; GIAS records 5–19. Confirm the current offer. Residential arrangements also need direct confirmation."
+      ]
+    },
+    {
+      "urn": "146774",
+      "name": "Kingsgate School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.kingsgateschool.co.uk/",
+      "identityNote": "School name and domain match GIAS; the contact page identifies the Fareham school.",
+      "sources": [
+        {
+          "id": "admissions",
+          "title": "Kingsgate — admissions introduction",
+          "url": "https://www.kingsgateschool.co.uk/introduction",
+          "locator": "Admissions Introduction",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        },
+        {
+          "id": "therapy",
+          "title": "Kingsgate — pastoral and therapeutic support",
+          "url": "https://www.kingsgateschool.co.uk/pastoral-and-theraputic",
+          "locator": "Therapeutic programme",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "146774-1",
+          "kind": "needs",
+          "text": "Kingsgate describes pupils with SEMH and associated needs such as autism or learning difficulties.",
+          "needTags": [
+            "SEMH - Social, Emotional and Mental Health",
+            "ASD - Autistic Spectrum Disorder"
+          ],
+          "sourceId": "admissions",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "146774-2",
+          "kind": "admissions",
+          "text": "Its admissions page says pupils have an EHCP for SEMH and associated complex needs; prospective families and local-authority professionals may visit before referral.",
+          "needTags": [],
+          "sourceId": "admissions",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "146774-3",
+          "kind": "provision",
+          "text": "The school describes an individually tailored therapeutic programme integrated with the student’s timetable.",
+          "needTags": [],
+          "sourceId": "therapy",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": [
+        "The homepage says ages 7–16, while GIAS records 7–18. Confirm the current admission age range."
+      ]
+    },
+    {
+      "urn": "147655",
+      "name": "GLADE School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.fairways.co/ourservices/education/glade-school/",
+      "identityNote": "The operator names GLADE School at 49 Junction Road, Totton, SO40 3BU, matching GIAS.",
+      "sources": [
+        {
+          "id": "school",
+          "title": "GLADE — autism provision and therapy team",
+          "url": "https://www.fairways.co/ourservices/education/glade-school/",
+          "locator": "About Us; Professionally Qualified Staff",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "147655-1",
+          "kind": "needs",
+          "text": "GLADE describes an individualised autistic curriculum addressing learning, social, emotional and communication needs.",
+          "needTags": [
+            "ASD - Autistic Spectrum Disorder"
+          ],
+          "sourceId": "school",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "147655-2",
+          "kind": "provision",
+          "text": "The school lists speech and language, occupational, music and play therapists, with an additional Eastleigh site focused on transitions.",
+          "needTags": [],
+          "sourceId": "school",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": [
+        "The provider describes Totton and Eastleigh sites under GLADE. Confirm the campus and individual therapy arrangements."
+      ]
+    },
+    {
+      "urn": "148599",
+      "name": "Yarrow Heights School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.yarrowheights.com/",
+      "identityNote": "School name and Cobden Avenue, Southampton, SO18 1FS match GIAS.",
+      "sources": [
+        {
+          "id": "policy",
+          "title": "Yarrow Heights — assessment and admissions policy",
+          "url": "https://www.yarrowheights.com/_files/ugd/06d25a_4e56cef9f8484a6b95d8a106d09e0a83.pdf",
+          "locator": "Page 4, Admissions Criteria (reviewed February 2026)",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        },
+        {
+          "id": "home",
+          "title": "Yarrow Heights — school approach",
+          "url": "https://www.yarrowheights.com/",
+          "locator": "Our vision; What makes us different",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "148599-1",
+          "kind": "needs",
+          "text": "The admissions policy describes autism, SEMH, communication and sensory needs; ADHD and specific learning difficulties may be secondary diagnoses.",
+          "needTags": [
+            "ASD - Autistic Spectrum Disorder",
+            "SEMH - Social, Emotional and Mental Health",
+            "SLCN - Speech, language and Communication",
+            "Sensory processing needs (school-reported)",
+            "ADHD (school-reported)",
+            "SpLD - Specific Learning Difficulty"
+          ],
+          "sourceId": "policy",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "148599-2",
+          "kind": "admissions",
+          "text": "The policy welcomes family and local-authority enquiries and describes document review and assessment before deciding whether needs can be met.",
+          "needTags": [],
+          "sourceId": "policy",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "148599-3",
+          "kind": "provision",
+          "text": "The school describes teachers and a multidisciplinary therapy team planning individual learning and therapy programmes.",
+          "needTags": [],
+          "sourceId": "home",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": [
+        "The website and admissions policy describe ages 7–19, while GIAS records 7–18. Confirm the current registration and admission age range."
+      ]
+    },
+    {
+      "urn": "149863",
+      "name": "Dibden Park School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.dibdenparkschool.co.uk/",
+      "identityNote": "School name and Main Road, Dibden, SO45 5TD match GIAS.",
+      "sources": [
+        {
+          "id": "home",
+          "title": "Dibden Park — school profile",
+          "url": "https://www.dibdenparkschool.co.uk/",
+          "locator": "Welcome to Dibden Park School",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        },
+        {
+          "id": "admissions",
+          "title": "Dibden Park — referrals and admissions",
+          "url": "https://www.dibdenparkschool.co.uk/parents-and-carers/referrals-and-admissions/",
+          "locator": "Admission Criteria; Process",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        },
+        {
+          "id": "therapy",
+          "title": "Dibden Park — clinical therapy",
+          "url": "https://www.dibdenparkschool.co.uk/our-approach/clinical-therapy/",
+          "locator": "Clinical therapy",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "149863-1",
+          "kind": "needs",
+          "text": "Dibden Park describes complex needs including SEMH, communication and interaction difficulties and associated behaviour support needs.",
+          "needTags": [
+            "SEMH - Social, Emotional and Mental Health",
+            "SLCN - Speech, language and Communication"
+          ],
+          "sourceId": "home",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "149863-2",
+          "kind": "admissions",
+          "text": "The admissions page says pupils need an EHCP with primary or secondary SEMH needs and are initially referred by their local authority.",
+          "needTags": [],
+          "sourceId": "admissions",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "149863-3",
+          "kind": "provision",
+          "text": "Clinical support may include speech and language therapy, occupational therapy, counselling or psychotherapy, alongside sensory and individual learning spaces.",
+          "needTags": [],
+          "sourceId": "therapy",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": []
+    },
+    {
+      "urn": "149906",
+      "name": "Light Years School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.lightyearseducation.co.uk/",
+      "identityNote": "School name and Tewkesbury Avenue, Fareham, PO15 6LL match GIAS.",
+      "sources": [
+        {
+          "id": "admissions",
+          "title": "Light Years — admissions",
+          "url": "https://www.lightyearseducation.co.uk/Admissions/",
+          "locator": "Admissions criteria",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        },
+        {
+          "id": "ot",
+          "title": "Light Years — occupational therapy",
+          "url": "https://www.lightyearseducation.co.uk/OT/",
+          "locator": "OT",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "149906-1",
+          "kind": "needs",
+          "text": "The school describes autism provision and considers speech/language/communication, specific learning, SEMH and sensory needs, subject to individual assessment.",
+          "needTags": [
+            "ASD - Autistic Spectrum Disorder",
+            "SLCN - Speech, language and Communication",
+            "SpLD - Specific Learning Difficulty",
+            "SEMH - Social, Emotional and Mental Health",
+            "Sensory processing needs (school-reported)"
+          ],
+          "sourceId": "admissions",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "149906-2",
+          "kind": "admissions",
+          "text": "Its admissions page describes an EHCP-based, assessed process for primary-age pupils and directs interested families to their local authority.",
+          "needTags": [],
+          "sourceId": "admissions",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "149906-3",
+          "kind": "provision",
+          "text": "The school describes occupational therapy through EHCP provision or targeted support, with several levels of intervention rather than a universal direct-therapy entitlement.",
+          "needTags": [],
+          "sourceId": "ot",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": []
+    },
+    {
+      "urn": "150798",
+      "name": "New Avenue School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.newavenueschool.co.uk/",
+      "identityNote": "School name and 62 The Avenue, Southampton, SO17 1XS match GIAS.",
+      "sources": [
+        {
+          "id": "home",
+          "title": "New Avenue — who we are",
+          "url": "https://www.newavenueschool.co.uk/",
+          "locator": "Who We Are; Our Vision",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "150798-1",
+          "kind": "needs",
+          "text": "New Avenue describes provision for SEMH and other special educational needs.",
+          "needTags": [
+            "SEMH - Social, Emotional and Mental Health"
+          ],
+          "sourceId": "home",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "150798-2",
+          "kind": "provision",
+          "text": "It describes a small, personalised school with a whole-child approach to social, emotional and academic development.",
+          "needTags": [],
+          "sourceId": "home",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": []
+    },
+    {
+      "urn": "150911",
+      "name": "Bower Lodge School",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.bowerlodgeschool.co.uk/",
+      "identityNote": "School name and Main Road, Dibden, SO45 5TD match GIAS.",
+      "sources": [
+        {
+          "id": "home",
+          "title": "Bower Lodge — school profile and clinical approach",
+          "url": "https://www.bowerlodgeschool.co.uk/",
+          "locator": "Welcome; Curriculum; Clinical",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "150911-1",
+          "kind": "needs",
+          "text": "Bower Lodge describes autism provision for children with complex learning, communication and sensory difficulties.",
+          "needTags": [
+            "ASD - Autistic Spectrum Disorder",
+            "SLCN - Speech, language and Communication",
+            "Sensory processing needs (school-reported)"
+          ],
+          "sourceId": "home",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "150911-2",
+          "kind": "provision",
+          "text": "The school describes communication, sensory-processing and emotional-regulation learning, supported by a clinical team.",
+          "needTags": [],
+          "sourceId": "home",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": []
+    },
+    {
+      "urn": "151336",
+      "name": "All's Well",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://www.allswellschool.co.uk/",
+      "identityNote": "School name and 18 High Street, Fareham, PO16 7AF match GIAS.",
+      "sources": [
+        {
+          "id": "curriculum",
+          "title": "All’s Well — curriculum and SEMH support",
+          "url": "https://www.allswellschool.co.uk/curriculum",
+          "locator": "Curriculum Intent; Supporting SEMH and Personal Development",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        },
+        {
+          "id": "admissions",
+          "title": "All’s Well — admissions and referrals",
+          "url": "https://www.allswellschool.co.uk/admissions-and-referrals",
+          "locator": "Full-Time Admissions",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "151336-1",
+          "kind": "needs",
+          "text": "The school describes a curriculum designed for complex social, emotional and mental health needs.",
+          "needTags": [
+            "SEMH - Social, Emotional and Mental Health"
+          ],
+          "sourceId": "curriculum",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "151336-2",
+          "kind": "provision",
+          "text": "It describes relational, trauma-informed support with emotional regulation and personalised delivery of EHCP targets.",
+          "needTags": [],
+          "sourceId": "curriculum",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "151336-3",
+          "kind": "admissions",
+          "text": "The school says full-time admissions may be considered during Key Stage 3 or 4 and encourages prospective families to visit.",
+          "needTags": [],
+          "sourceId": "admissions",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": []
+    },
+    {
+      "urn": "152180",
+      "name": "New Forest Alternative Provision",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "pending-source-access",
+      "websiteUrl": "https://newforestcare.com/new-forest-alternative-provision/",
+      "identityNote": "Operator search results name NFAP and Bartley Farm; full source-page content could not be read.",
+      "sources": [
+        {
+          "id": "home",
+          "title": "NFAP — provider page (access pending)",
+          "url": "https://newforestcare.com/new-forest-alternative-provision/",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "blocked"
+        }
+      ],
+      "claims": [],
+      "reviewNotes": [
+        "The provider page returned an access-verification screen. Indexed snippets were not promoted to SEND facts; obtain an accessible school document or confirm with the provider."
+      ]
+    },
+    {
+      "urn": "152356",
+      "name": "East Street Farm",
+      "reviewedOn": "2026-12-25",
+      "reviewStatus": "website-reviewed",
+      "websiteUrl": "https://mindsenseability.co.uk/east-street-farm/about-east-street-farm-school/",
+      "identityNote": "The operator names East Street Farm in the Lymington area. Its indexed school policy lists Pitmore Lane, matching GIAS; current page address differs and needs confirmation.",
+      "sources": [
+        {
+          "id": "about",
+          "title": "East Street Farm — therapeutic education and approach",
+          "url": "https://mindsenseability.co.uk/east-street-farm/about-east-street-farm-school/",
+          "locator": "Therapeutic Education; Our Approach",
+          "checkedOn": "2026-12-25",
+          "publisherType": "School or operator",
+          "access": "page-content-read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "152356-1",
+          "kind": "needs",
+          "text": "The school describes support for autism, emotionally based school avoidance and associated mental-health needs, including developmental trauma.",
+          "needTags": [
+            "ASD - Autistic Spectrum Disorder",
+            "Emotionally based school avoidance (school-reported)"
+          ],
+          "sourceId": "about",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        },
+        {
+          "id": "152356-2",
+          "kind": "provision",
+          "text": "It describes small classes, integrated psychology, speech and language therapy and occupational therapy, with outdoor learning and gradual re-engagement.",
+          "needTags": [],
+          "sourceId": "about",
+          "checkedOn": "2026-12-25",
+          "evidenceType": "school-reported"
+        }
+      ],
+      "reviewNotes": [
+        "The current school page gives a Sowley address, while GIAS records Pitmore Lane. Confirm the campus before travel; no replacement coordinates have been invented."
+      ]
+    }
+  ]
+}
