@@ -62,6 +62,6 @@ export default function ProvisionMap({ records, selected, onSelect, origin }) {
     </div>
     {failed && <p role="status">Map tiles could not load. Institution markers remain available; use the matching numbered list for discovery.</p>}
     <p className="sg-muted">◎ Search centre · Solid pins show result numbers; outlined groups show a count. Select a group to zoom in. {records.filter(s => !hasLocation(s)).length} records have no coordinates and remain in the results list. Locations are approximate school-site points, not entrances. Pan to see settings outside the current view.</p>
-    <p className="sg-muted">Seven southern Hampshire districts, including Southampton and Portsmouth, form the study area; this is not an administrative county boundary.</p>
+    <p className="sg-muted">The directory covers Portsmouth, Eastleigh, Fareham, Gosport, Havant and New Forest. Southampton city is outside this directory’s coverage.</p>
   </section>;
 }

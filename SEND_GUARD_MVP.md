@@ -1,10 +1,10 @@
 # SEND Guard Provision Explorer
 
-School-website enrichment is now available alongside the unchanged GIAS snapshot. See [the independent-school review](SCHOOL_WEBSITE_REVIEW.md) for the 17 sourced school profiles, one pending review, provenance policy, source links and remaining questions. Website evidence is labelled separately throughout discovery, detail and comparison.
+School-website enrichment is now available alongside the unchanged GIAS snapshot. See [the independent-school review](SCHOOL_WEBSITE_REVIEW.md) for the 14 sourced school profiles, one pending review, provenance policy, source links and remaining questions. Website evidence is labelled separately throughout discovery, detail and comparison.
 
 ## Current directory
 
-The original 14 fictional demonstration settings have been replaced by 413 real GIAS establishment records from the user-supplied government extract. This is a directory foundation to enrich, not a live SEND-service assessment.
+The original 14 fictional demonstration settings have been replaced by 326 real GIAS establishment records from the user-supplied government extract. This is a directory foundation to enrich, not a live SEND-service assessment.
 
 - Route: `/send-guard/provision-explorer`
 - Entry point: `/projects/ai-for-send` → Open Provision Explorer MVP
@@ -15,30 +15,31 @@ The original 14 fictional demonstration settings have been replaced by 413 real 
 - Source CSV SHA-256: `b3ee043a187399a712be1500e9454526918252c0f227b349014e050861e36d61`
 - User supplied generated-download URL: https://www.get-information-schools.service.gov.uk/Downloads/Generated/1c8d11bb-87c4-4235-8180-ea7081ed7860
 
-The generated-download URL was not retrievable through the web tool. The actual local archive was read directly; no independent field-by-field verification or external school-site enrichment has been performed. Labels say GIAS source record, not verified provision. `LastChangedDate` is a source-record update date, not a verification date for every field.
+The generated-download URL was not retrievable through the web tool. The actual local archive was read directly; no independent field-by-field verification of the GIAS extract has been performed; separately labelled school-site enrichment is documented below. Labels say GIAS source record, not verified provision. `LastChangedDate` is a source-record update date, not a verification date for every field.
 
 ## Scope and coverage
 
-The main CSV contains 52,661 unique establishment URNs. Import records with status `Open` or `Open, but proposed to close`, located in seven administrative districts. Status is retained per record. Closed/proposed establishments are not included. All establishment types are retained, including further/higher education, nurseries and alternative provision; the type filter uses the original GIAS labels.
+The main CSV contains 52,661 unique establishment URNs. Import records with status `Open` or `Open, but proposed to close`, located in six administrative districts. Status is retained per record. Closed/proposed establishments are not included. All establishment types are retained, including further/higher education, nurseries and alternative provision; the type filter uses the original GIAS labels.
 
 | District | Included records |
 | --- | ---: |
-| Southampton | 87 |
 | Portsmouth | 67 |
 | Eastleigh | 47 |
 | Fareham | 48 |
 | Gosport | 32 |
 | Havant | 48 |
 | New Forest | 84 |
-| **Total** | **413** |
+| **Total** | **326** |
+
+Southampton administrative district is excluded following the requested scope correction (87 records removed from the earlier 413-record selection). The national extract did not require its inclusion: it was an explicit importer whitelist choice. Schools in the six included districts remain even if their postal town/address says Southampton.
 
 This is a study-area definition, not a claim that South Hampshire is an administrative county. District, local authority and address locality are distinct. Import selection uses district and status rather than a free-text address or the local authority alone.
 
-- 412 records have map coordinates; one (URN 152356, East Street Farm) remains discoverable without coordinates.
-- 79 records have at least one meaningful SEN category; 334 do not.
-- 109 have a recorded SEND indicator: a special establishment type, SEN category, positive special-classes flag, resourced provision or SEN unit.
-- 337 have at least one core enrichment gap: SEN categories, coordinates, website or age range.
-- All 18 `Other independent special school` records remain in the directory despite blank SEN categories.
+- 325 records have map coordinates; one (URN 152356, East Street Farm) remains discoverable without coordinates.
+- 63 records have at least one meaningful SEN category; 263 do not.
+- 87 have a recorded SEND indicator: a special establishment type, SEN category, positive special-classes flag, resourced provision or SEN unit.
+- 266 have at least one core enrichment gap: SEN categories, coordinates, website or age range.
+- All 15 `Other independent special school` records remain in the directory despite blank SEN categories.
 
 These measures are evidence coverage, not quality, suitability or available places. The [GIAS SEN-data notice](https://www.get-information-schools.service.gov.uk/News/Article/6fd4f977) explains missing/outdated provision-type data for certain independent/non-maintained establishments. A blank does not mean no support. `No Special Classes` does not mean no SEN support. Recorded capacity is not vacancies; no subtraction from pupil counts is used.
 
@@ -62,13 +63,13 @@ Alternatively pass the extracted main `edubasealldataYYYYMMDD.csv`. Optional `--
 
 After refreshing, review status/type/count changes and the snapshot date, run tests, then rebuild the site. A refresh is manual; the app does not poll GIAS. Do not drop missing-SEN records during an update.
 
-Keep raw extracts outside `public/` and outside the deployment output. This feature commits only the selected regional directory fields. Governance-person records, headteacher names, proprietor names, national demographic records, trust-membership files and overlapping national subsets are not published by this importer. Do not put `extract.zip` in the deployed `public/` folder: Vite would copy it into the static output.
+Keep raw extracts outside `public/` and outside the deployment output. The importer publishes only the selected regional directory fields; any separately tracked raw archive is not part of the directory selection. Governance-person records, headteacher names, proprietor names, national demographic records, trust-membership files and overlapping national subsets are not published by this importer. Do not put `extract.zip` in the deployed `public/` folder: Vite would copy it into the static output.
 
 ## Interface behaviour
 
-The introduction lists the seven covered areas. A public-facing legend uses shared icon-and-text labels for GIAS records, school-reported information, missing information, pending reviews and points to confirm. Those same labels appear in results, profiles and comparison cells. Native expandable information panels hold source/date guidance and filter explanations, with keyboard operation and visible focus. Missing information is never labelled as a lack of support.
+The introduction lists the six covered areas. A public-facing legend uses shared icon-and-text labels for GIAS records, school-reported information, missing information, pending reviews and points to confirm. Those same labels appear in results, profiles and comparison cells. Native expandable information panels hold source/date guidance and filter explanations, with keyboard operation and visible focus. Missing information is never labelled as a lack of support.
 
-Search now offers local suggestions for school names/URNs, recorded school postcodes and the seven covered areas. Suggestions are built entirely from the committed regional directory; there is no external address/postcode API, new service account or network request while typing. This is a setting-discovery search, not a residential address geocoder. Distance is still measured from the separate named search centre.
+Search now offers local suggestions for school names/URNs, recorded school postcodes and the six covered areas. Suggestions are built entirely from the committed regional directory; there is no external address/postcode API, new service account or network request while typing. This is a setting-discovery search, not a residential address geocoder. Distance is still measured from the separate named search centre.
 
 The accessible combobox supports arrow keys, Enter, Escape, click selection and a clear action. School choices use exact URN identity; duplicate postcodes share one suggestion and retain all matching settings. Postcode spacing/case is normalised. Area choices set the district; changing that district clears the old area choice. Other filters remain in place, with a specific “Clear other filters” recovery when they hide a known local match. A term such as London or an absent postcode gets a local-coverage explanation and a “Browse covered areas” action, rather than implying no provision exists or that a postcode is invalid. An unrecognised query is not sent to a national directory.
 
@@ -114,4 +115,4 @@ node scripts/check-provision.cjs
 
 The browser checker accepts `PLAYWRIGHT_MODULE`, `PLAYWRIGHT_CHANNEL` and `PROVISION_BASE_URL` environment overrides. Screenshots are saved under ignored `review/`.
 
-Six Node tests and three importer tests cover source integrity/count reconciliation, status/scope rules, encoding, duplicate/schema rejection, coordinate control point, absent coordinates, age/radius boundaries, safe URLs, zero vs missing values, evidence filters and marker grouping. The Chromium journey checks the concept-page entry, 413-record count, pagination, incomplete independent specialist profiles, evidence filters, unlocated setting, source links, comparison limits/retention/clear, map-group zoom, focus/panning, district insights, reload and existing routes. Six viewport/theme combinations (390/768/1440 × light/night) are checked for horizontal overflow, with visual review of mobile and desktop screenshots. Tile failure is simulated separately. Production output is built to ignored `.send-guard-build` during review to preserve checked-in `dist`.
+Six Node tests and three importer tests cover source integrity/count reconciliation, status/scope rules, encoding, duplicate/schema rejection, coordinate control point, absent coordinates, age/radius boundaries, safe URLs, zero vs missing values, evidence filters and marker grouping. The Chromium journey checks the concept-page entry, 326-record count, pagination, incomplete independent specialist profiles, evidence filters, unlocated setting, source links, comparison limits/retention/clear, map-group zoom, focus/panning, district insights, reload and existing routes. Six viewport/theme combinations (390/768/1440 × light/night) are checked for horizontal overflow, with visual review of mobile and desktop screenshots. Tile failure is simulated separately. Production output is built to ignored `.send-guard-build` during review to preserve checked-in `dist`.

@@ -4,9 +4,9 @@ import { buildSearchIndex, matchesDirectorySearch, searchSuggestions } from '../
 import { discover, localities, schools } from '../src/components/Projects/send-guard/provision.js';
 const index = buildSearchIndex(schools, localities);
 
-test('The empty search offers only the seven covered areas, not nationwide locations', () => {
+test('The empty search offers only the six covered areas, not nationwide locations', () => {
   const options = searchSuggestions(index, '');
-  assert.equal(options.length, 7);
+  assert.equal(options.length, 6);
   assert.ok(options.every(o => o.kind === 'area'));
   assert.deepEqual(options.map(o => o.label).sort(), localities.map(o => o.name).sort());
   assert.deepEqual(searchSuggestions(index, 'London'), []);

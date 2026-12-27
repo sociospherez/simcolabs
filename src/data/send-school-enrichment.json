@@ -153,51 +153,6 @@
       ]
     },
     {
-      "urn": "131556",
-      "name": "The Serendipity School",
-      "reviewedOn": "2026-12-25",
-      "reviewStatus": "website-reviewed",
-      "websiteUrl": "https://www.serendipity-education.com/the-serendipity-school/",
-      "identityNote": "The school page identifies the Southampton girls’ school; the GIAS website domain matches.",
-      "sources": [
-        {
-          "id": "school",
-          "title": "Serendipity — school provision",
-          "url": "https://www.serendipity-education.com/the-serendipity-school/",
-          "locator": "The Serendipity Education School",
-          "checkedOn": "2026-12-25",
-          "publisherType": "School or operator",
-          "access": "page-content-read"
-        }
-      ],
-      "claims": [
-        {
-          "id": "131556-1",
-          "kind": "needs",
-          "text": "The school describes support for SEMH, autism, ADHD, speech/language/communication needs, anxiety, attachment difficulties and learning difficulties.",
-          "needTags": [
-            "SEMH - Social, Emotional and Mental Health",
-            "ASD - Autistic Spectrum Disorder",
-            "ADHD (school-reported)",
-            "SLCN - Speech, language and Communication"
-          ],
-          "sourceId": "school",
-          "checkedOn": "2026-12-25",
-          "evidenceType": "school-reported"
-        },
-        {
-          "id": "131556-2",
-          "kind": "provision",
-          "text": "It describes trauma-informed teaching, emotional-literacy work, personalised programmes and a team of therapists and psychologists.",
-          "needTags": [],
-          "sourceId": "school",
-          "checkedOn": "2026-12-25",
-          "evidenceType": "school-reported"
-        }
-      ],
-      "reviewNotes": []
-    },
-    {
       "urn": "135105",
       "name": "Jubilee School",
       "reviewedOn": "2026-12-25",
@@ -498,73 +453,6 @@
       ]
     },
     {
-      "urn": "148599",
-      "name": "Yarrow Heights School",
-      "reviewedOn": "2026-12-25",
-      "reviewStatus": "website-reviewed",
-      "websiteUrl": "https://www.yarrowheights.com/",
-      "identityNote": "School name and Cobden Avenue, Southampton, SO18 1FS match GIAS.",
-      "sources": [
-        {
-          "id": "policy",
-          "title": "Yarrow Heights — assessment and admissions policy",
-          "url": "https://www.yarrowheights.com/_files/ugd/06d25a_4e56cef9f8484a6b95d8a106d09e0a83.pdf",
-          "locator": "Page 4, Admissions Criteria (reviewed February 2026)",
-          "checkedOn": "2026-12-25",
-          "publisherType": "School or operator",
-          "access": "page-content-read"
-        },
-        {
-          "id": "home",
-          "title": "Yarrow Heights — school approach",
-          "url": "https://www.yarrowheights.com/",
-          "locator": "Our vision; What makes us different",
-          "checkedOn": "2026-12-25",
-          "publisherType": "School or operator",
-          "access": "page-content-read"
-        }
-      ],
-      "claims": [
-        {
-          "id": "148599-1",
-          "kind": "needs",
-          "text": "The admissions policy describes autism, SEMH, communication and sensory needs; ADHD and specific learning difficulties may be secondary diagnoses.",
-          "needTags": [
-            "ASD - Autistic Spectrum Disorder",
-            "SEMH - Social, Emotional and Mental Health",
-            "SLCN - Speech, language and Communication",
-            "Sensory processing needs (school-reported)",
-            "ADHD (school-reported)",
-            "SpLD - Specific Learning Difficulty"
-          ],
-          "sourceId": "policy",
-          "checkedOn": "2026-12-25",
-          "evidenceType": "school-reported"
-        },
-        {
-          "id": "148599-2",
-          "kind": "admissions",
-          "text": "The policy welcomes family and local-authority enquiries and describes document review and assessment before deciding whether needs can be met.",
-          "needTags": [],
-          "sourceId": "policy",
-          "checkedOn": "2026-12-25",
-          "evidenceType": "school-reported"
-        },
-        {
-          "id": "148599-3",
-          "kind": "provision",
-          "text": "The school describes teachers and a multidisciplinary therapy team planning individual learning and therapy programmes.",
-          "needTags": [],
-          "sourceId": "home",
-          "checkedOn": "2026-12-25",
-          "evidenceType": "school-reported"
-        }
-      ],
-      "reviewNotes": [
-        "The website and admissions policy describe ages 7–19, while GIAS records 7–18. Confirm the current registration and admission age range."
-      ]
-    },
-    {
       "urn": "149863",
       "name": "Dibden Park School",
       "reviewedOn": "2026-12-25",
@@ -692,48 +580,6 @@
           "text": "The school describes occupational therapy through EHCP provision or targeted support, with several levels of intervention rather than a universal direct-therapy entitlement.",
           "needTags": [],
           "sourceId": "ot",
-          "checkedOn": "2026-12-25",
-          "evidenceType": "school-reported"
-        }
-      ],
-      "reviewNotes": []
-    },
-    {
-      "urn": "150798",
-      "name": "New Avenue School",
-      "reviewedOn": "2026-12-25",
-      "reviewStatus": "website-reviewed",
-      "websiteUrl": "https://www.newavenueschool.co.uk/",
-      "identityNote": "School name and 62 The Avenue, Southampton, SO17 1XS match GIAS.",
-      "sources": [
-        {
-          "id": "home",
-          "title": "New Avenue — who we are",
-          "url": "https://www.newavenueschool.co.uk/",
-          "locator": "Who We Are; Our Vision",
-          "checkedOn": "2026-12-25",
-          "publisherType": "School or operator",
-          "access": "page-content-read"
-        }
-      ],
-      "claims": [
-        {
-          "id": "150798-1",
-          "kind": "needs",
-          "text": "New Avenue describes provision for SEMH and other special educational needs.",
-          "needTags": [
-            "SEMH - Social, Emotional and Mental Health"
-          ],
-          "sourceId": "home",
-          "checkedOn": "2026-12-25",
-          "evidenceType": "school-reported"
-        },
-        {
-          "id": "150798-2",
-          "kind": "provision",
-          "text": "It describes a small, personalised school with a whole-child approach to social, emotional and academic development.",
-          "needTags": [],
-          "sourceId": "home",
           "checkedOn": "2026-12-25",
           "evidenceType": "school-reported"
         }

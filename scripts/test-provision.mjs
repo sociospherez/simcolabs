@@ -2,11 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ageText, clusterPoints, discover, distanceMiles, hasLocation, metadata, schools, localities, project, recorded } from '../src/components/Projects/send-guard/provision.js';
 const empty = { query: '', type: '', need: '', age: '', locality: '', radius: '' };
-test('Distance calculation agrees with known Southampton–Portsmouth separation', () => {
-  assert.equal(distanceMiles(localities[0], localities[0]), 0);
-  assert.ok(Math.abs(distanceMiles(localities[0], localities[4]) - 15.14) < .2);
-  assert.equal(distanceMiles(localities[0], localities[4]), distanceMiles(localities[4], localities[0]));
+test('Distance calculation agrees with known control-point separation', () => {
+  const a = { lat: 50.9097, lng: -1.4044 };
+  const b = { lat: 50.8198, lng: -1.088 };
+  assert.equal(distanceMiles(a, a), 0);
+  assert.ok(Math.abs(distanceMiles(a, b) - 15.14) < .2);
+  assert.equal(distanceMiles(a, b), distanceMiles(b, a));
 });
+
+test('Scope excludes Southampton district but preserves surrounding schools with Southampton postal addresses', () => {
+  assert.ok(!schools.some(s => s.locality === 'Southampton'));
+  assert.ok(!localities.some(s => s.name === 'Southampton'));
+  assert.deepEqual(localities.map(s => s.name).sort(), metadata.scope);
+  for (const urn of ['131556', '148599', '150798']) assert.ok(!schools.some(s => s.urn === urn));
+  const surrounding = schools.find(s => s.urn === '137279');
+  assert.equal(surrounding.locality, 'New Forest');
+  assert.ok(JSON.stringify(surrounding).includes('Southampton'));
+});
+
 test('Combined filters include age and distance boundaries and sort nearest first', () => {
   const origin = { lat: 50.9, lng: -1.4 };
   const records = [
@@ -19,12 +32,12 @@ test('Combined filters include age and distance boundaries and sort nearest firs
   assert.equal(discover(records, { ...empty, query: ' NEAR ' }, origin).length, 1);
 });
 test('Government records retain source identity, missing values and regional totals', () => {
-  assert.equal(schools.length, 413); assert.equal(new Set(schools.map(s => s.id)).size, 413);
+  assert.equal(schools.length, 326); assert.equal(new Set(schools.map(s => s.id)).size, 326);
   assert.equal(metadata.snapshotDate, '2026-12-24');
-  assert.equal(schools.filter(hasLocation).length, 412);
-  assert.equal(schools.filter(s => s.needs.length).length, 79);
-  assert.equal(schools.filter(s => s.sendRecorded).length, 109);
-  assert.equal(schools.filter(s => s.enrichmentNeeded.length).length, 337);
+  assert.equal(schools.filter(hasLocation).length, 325);
+  assert.equal(schools.filter(s => s.needs.length).length, 63);
+  assert.equal(schools.filter(s => s.sendRecorded).length, 87);
+  assert.equal(schools.filter(s => s.enrichmentNeeded.length).length, 266);
   assert.equal(Object.values(metadata.counts.byLocality).reduce((a, b) => a + b), schools.length);
   schools.forEach(s => {
     assert.equal(s.id, s.urn); assert.ok(!s.name.includes('(demo)'));
@@ -35,7 +48,7 @@ test('Government records retain source identity, missing values and regional tot
     if (s.website) assert.ok(/^https?:\/\//.test(s.website));
   });
   const independent = schools.filter(s => s.type === 'Other independent special school');
-  assert.equal(independent.length, 18);
+  assert.equal(independent.length, 15);
   assert.ok(independent.every(s => s.needs.length === 0 && s.sendRecorded));
   assert.ok(project(51, -1, 10).y < project(50, -1, 10).y);
   assert.ok(project(51, 0, 10).x > project(51, -1, 10).x);
@@ -52,7 +65,7 @@ test('Unknown coordinates and ages are retained, never treated as zero', () => {
 });
 test('Enrichment and SEN filters distinguish missing evidence from lack of support', () => {
   const without = discover(schools, { ...empty, evidence: 'missing-sen' }, localities[0]);
-  assert.equal(without.length, 334);
+  assert.equal(without.length, 263);
   assert.ok(without.some(s => s.type === 'Other independent special school'));
   assert.equal(discover(schools, { ...empty, query: '152356' }, localities[0]).length, 1);
   assert.equal(discover(schools, { ...empty, locality: 'Havant' }, localities[0]).length, 48);

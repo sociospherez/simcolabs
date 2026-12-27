@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 
 from pyproj import Transformer
 
-DISTRICTS = {'Southampton', 'Portsmouth', 'Eastleigh', 'Fareham', 'Gosport', 'Havant', 'New Forest'}
+DISTRICTS = {'Portsmouth', 'Eastleigh', 'Fareham', 'Gosport', 'Havant', 'New Forest'}
 ACTIVE = {'Open', 'Open, but proposed to close'}
 EMPTY = {'', 'not applicable', 'not recorded', 'unknown'}
 PROVISION = {'Resourced provision', 'SEN unit', 'Resourced provision and SEN unit'}
