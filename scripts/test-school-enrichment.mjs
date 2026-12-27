@@ -5,13 +5,13 @@ import directory from '../src/data/gias-south-hampshire.json' with { type: 'json
 import { discover, enrichRecords, localities, needValues, schools } from '../src/components/Projects/send-guard/provision.js';
 const filters = { query: '', need: '', needSource: 'all', type: '', age: '', radius: '', locality: '', evidence: '' };
 
-test('First batch covers all 18 independent specialist URNs with reviewed or pending status', () => {
+test('First batch covers all 15 independent specialist URNs with reviewed or pending status', () => {
   const expected = directory.records.filter(r => r.type === 'Other independent special school').map(r => r.urn).sort();
   assert.deepEqual(research.records.map(r => r.urn).sort(), expected);
-  assert.equal(new Set(research.records.map(r => r.urn)).size, 18);
-  assert.equal(research.records.filter(r => r.reviewStatus === 'website-reviewed').length, 17);
+  assert.equal(new Set(research.records.map(r => r.urn)).size, 15);
+  assert.equal(research.records.filter(r => r.reviewStatus === 'website-reviewed').length, 14);
   assert.equal(research.records.filter(r => r.reviewStatus === 'pending-source-access').length, 1);
-  assert.equal(research.records.reduce((n, r) => n + r.claims.length, 0), 40);
+  assert.equal(research.records.reduce((n, r) => n + r.claims.length, 0), 33);
 });
 test('Every active claim has a readable first-party source, checked date and school-reported label', () => {
   const hosts = new Set(['www.cambiangroup.com', 'www.aspris.com', 'www.serendipity-education.com',
@@ -42,9 +42,9 @@ test('GIAS source remains unchanged and refresh-safe URN joins do not mutate it'
     const value = merged.find(r => r.urn === raw.urn);
     for (const key of Object.keys(raw)) assert.deepEqual(value[key], raw[key]);
   }
-  assert.equal(merged.filter(r => r.needs.length).length, 79);
-  assert.equal(merged.filter(r => r.schoolNeeds.length).length, 17);
-  assert.equal(merged.filter(r => needValues(r).length).length, 96);
+  assert.equal(merged.filter(r => r.needs.length).length, 63);
+  assert.equal(merged.filter(r => r.schoolNeeds.length).length, 14);
+  assert.equal(merged.filter(r => needValues(r).length).length, 77);
 });
 test('Blocked sources or invalid source references cannot add searchable claims', () => {
   const original = directory.records.find(r => r.urn === '152180');
@@ -57,13 +57,13 @@ test('Blocked sources or invalid source references cannot add searchable claims'
   assert.equal(pending.schoolClaims.length, 0); assert.equal(pending.schoolNeeds.length, 0);
 });
 test('Evidence-source filters include researched schools without claiming GIAS updated', () => {
-  assert.equal(discover(schools, { ...filters, needSource: 'website' }, localities[0]).length, 17);
-  assert.equal(discover(schools, { ...filters, needSource: 'gias' }, localities[0]).length, 79);
+  assert.equal(discover(schools, { ...filters, needSource: 'website' }, localities[0]).length, 14);
+  assert.equal(discover(schools, { ...filters, needSource: 'gias' }, localities[0]).length, 63);
   const autism = { ...filters, query: '116565', need: 'ASD - Autistic Spectrum Disorder' };
   assert.equal(discover(schools, autism, localities[0]).length, 1);
   assert.equal(discover(schools, { ...autism, needSource: 'gias' }, localities[0]).length, 0);
-  assert.equal(discover(schools, { ...filters, evidence: 'missing-any' }, localities[0]).length, 317);
-  assert.equal(discover(schools, { ...filters, evidence: 'missing-sen' }, localities[0]).length, 334);
+  assert.equal(discover(schools, { ...filters, evidence: 'missing-any' }, localities[0]).length, 249);
+  assert.equal(discover(schools, { ...filters, evidence: 'missing-sen' }, localities[0]).length, 263);
   assert.equal(discover(schools, { ...filters, evidence: 'pending' }, localities[0]).length, 1);
 });
 test('Age, location and campus conflicts remain explicit without inferred replacement facts', () => {

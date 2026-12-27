@@ -20,15 +20,16 @@ class ImportTests(unittest.TestCase):
         for overrides in rows:
             row = dict.fromkeys(fields, '')
             row.update({'URN': '123456', 'EstablishmentName': 'École test', 'TypeOfEstablishment (name)': 'Other independent special school',
-                        'EstablishmentStatus (name)': 'Open', 'DistrictAdministrative (name)': 'Southampton'})
+                        'EstablishmentStatus (name)': 'Open', 'DistrictAdministrative (name)': 'Fareham'})
             row.update(overrides)
             writer.writerow(row)
         return stream.getvalue().encode('cp1252')
 
     def test_scope_status_and_encoding(self):
         result = gias.build(self.fixture([{}, {'URN': '2', 'EstablishmentStatus (name)': 'Closed'},
-                                          {'URN': '3', 'DistrictAdministrative (name)': 'London'}]), 'edubasealldata20261224.csv')
-        self.assertEqual(result['metadata']['nationalRecordCount'], 3)
+                                          {'URN': '3', 'DistrictAdministrative (name)': 'London'},
+                                          {'URN': '4', 'DistrictAdministrative (name)': 'Southampton'}]), 'edubasealldata20261224.csv')
+        self.assertEqual(result['metadata']['nationalRecordCount'], 4)
         self.assertEqual(result['metadata']['recordCount'], 1)
         self.assertEqual(result['records'][0]['name'], 'École test')
         self.assertTrue(result['records'][0]['sendRecorded'])

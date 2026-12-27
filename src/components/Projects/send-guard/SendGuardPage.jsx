@@ -18,7 +18,7 @@ const ExternalLink = ({ href, children }) => <a href={href} target="_blank" rel=
 
 export default function SendGuardPage() {
   const [filters, setFilters] = useState(initialFilters);
-  const [originName, setOriginName] = useState('Southampton');
+  const [originName, setOriginName] = useState('Fareham');
   const [selected, setSelected] = useState(null);
   const [comparison, setComparison] = useState([]);
   const [page, setPage] = useState(1);
@@ -47,7 +47,7 @@ export default function SendGuardPage() {
     setFilters({ ...initialFilters, query: filters.query, searchChoice: filters.searchChoice, locality: filters.searchChoice?.kind === 'area' ? filters.searchChoice.value : '' });
     setSelected(null); setPage(1);
   };
-  const reset = () => { setFilters(initialFilters); setSelected(null); setPage(1); setOriginName('Southampton'); };
+  const reset = () => { setFilters(initialFilters); setSelected(null); setPage(1); setOriginName('Fareham'); };
   const toggle = id => setComparison(c => c.includes(id) ? c.filter(x => x !== id) : c.length < 3 ? [...c, id] : c);
   const select = id => {
     setSelected(id);
@@ -67,7 +67,7 @@ export default function SendGuardPage() {
       <Link to="/projects/ai-for-send">← AI for SEND</Link>
       <p className="sg-kicker">SEND Guard · Provision Explorer</p>
       <h1>Explore provision.<br /><span className="theme-hero-gradient">Build a clearer local picture.</span></h1>
-      <p className="sg-coverage">Coverage: Southampton, Portsmouth, Eastleigh, Fareham, Gosport, Havant and New Forest.</p>
+      <p className="sg-coverage">Coverage: Portsmouth, Eastleigh, Fareham, Gosport, Havant and New Forest.</p>
     </header>
     <aside className="sg-notice" aria-label="Directory legend">
       <h2><EvidenceIcon /> How to read this directory</h2>
@@ -82,7 +82,7 @@ export default function SendGuardPage() {
       <p className="sg-guidance-line"><EvidenceIcon /> Check current provision and admissions with the setting and local authority.</p>
       <details className="sg-info-panel">
         <summary><EvidenceIcon /> About the sources and dates</summary>
-        <div><p>GIAS is the Department for Education’s Get Information About Schools directory. The snapshot includes active schools, colleges and other education settings in the seven areas listed above.</p><p>School-website information has its own checked date. Neither source confirms that a setting is suitable for a particular child or has places available. This directory is not a live availability service.</p><p>“Not recorded” describes missing information; it does not mean “no support”.</p></div>
+        <div><p>GIAS is the Department for Education’s Get Information About Schools directory. The snapshot includes active schools, colleges and other education settings in the six areas listed above.</p><p>School-website information has its own checked date. Neither source confirms that a setting is suitable for a particular child or has places available. This directory is not a live availability service.</p><p>“Not recorded” describes missing information; it does not mean “no support”.</p></div>
       </details>
     </aside>
     <section className="sg-summary" aria-label="Directory coverage">
@@ -219,7 +219,7 @@ export default function SendGuardPage() {
     </section>
     <footer className="sg-panel">
       <h2>Sources and coverage</h2>
-      <p>Browse active schools, colleges and other education settings across the seven areas listed above. Institution types follow the government directory.</p>
+      <p>Browse active schools, colleges and other education settings across the six areas listed above. Institution types follow the government directory.</p>
       <p>SEN categories are incomplete, particularly for independent schools. <ExternalLink href={metadata.senNoticeUrl}>GIAS explanation of SEN data changes</ExternalLink></p>
       <div className="sg-tags"><ExternalLink href="https://www.hants.gov.uk/educationandlearning/send">Hampshire SEND information</ExternalLink><ExternalLink href={metadata.sourceUrl}>DfE school directory</ExternalLink></div>
       <p className="sg-muted">GIAS snapshot: {snapshotLabel}. School-website checked dates appear beside the information they support.</p>

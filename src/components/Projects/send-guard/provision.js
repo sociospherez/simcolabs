@@ -23,7 +23,6 @@ export const schools = enrichRecords(directory.records, enrichment.records);
 export const needValues = (record, source = 'all') => source === 'gias' ? record.needs
   : source === 'website' ? (record.schoolNeeds || []) : [...new Set([...record.needs, ...(record.schoolNeeds || [])])];
 export const localities = [
-  { name: 'Southampton', lat: 50.9097, lng: -1.4044 },
   { name: 'Eastleigh', lat: 50.9672, lng: -1.354 },
   { name: 'Fareham', lat: 50.8548, lng: -1.1793 },
   { name: 'Gosport', lat: 50.795, lng: -1.129 },

@@ -47,7 +47,7 @@ export default function DirectorySearch({ value, index, onChange, onChoose, dire
       <EvidenceIcon />
       <div>{noDirectoryMatch ? <>
         <strong>No match in this local directory.</strong>
-        <p>Try a school name, postcode or one of the seven covered areas. This search does not cover the whole UK.</p>
+        <p>Try a school name, postcode or one of the six covered areas. This search does not cover the whole UK.</p>
         <button onClick={browse}>Browse covered areas</button>
       </> : <>
         <strong>{directoryCount} {directoryCount === 1 ? 'setting matches' : 'settings match'} in the directory, but your other filters hide {directoryCount === 1 ? 'it' : 'them'}.</strong>
